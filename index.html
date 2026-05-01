@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1D4E89">
+<title>Calgary Tech Systems — Smart Business Systems for Calgary Trades & Contractors</title>
+<meta name="description" content="Calgary Tech Systems builds the digital foundation local trades and contractors need to scale. Capture every lead, automate follow-ups, and stop drowning in admin. Calgary-based.">
+<meta property="og:title" content="Calgary Tech Systems — Smart Systems for Calgary Trades">
+<meta property="og:description" content="Stop drowning in admin. We build the automation systems that capture leads, schedule jobs, and follow up — while you're on the tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://app.calgarytech.systems/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --blue:#1D4E89;
+  --blue-deep:#143560;
+  --blue-soft:#EAF0F7;
+  --orange:#F27405;
+  --orange-hover:#D86404;
+  --ink:#0F1B2D;
+  --ink-soft:#3F516B;
+  --line:#E2E7EE;
+  --bg:#FFFFFF;
+  --bg-alt:#F6F8FB;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(15,27,45,.08);
+  --shadow-lg:0 18px 50px rgba(15,27,45,.18);
+  --max:1200px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;display:block;height:auto}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+
+h1,h2,h3,h4{font-family:'Manrope','Inter',system-ui,sans-serif;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:0 0 .5em}
+h1{font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.08}
+h2{font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.15}
+h3{font-size:1.25rem;line-height:1.25}
+p{margin:0 0 1em;color:var(--ink-soft)}
+.eyebrow{
+  display:inline-block;
+  font-size:.78rem;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--orange);
+  margin-bottom:.85rem;
+}
+.container{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:88px 0}
+@media (max-width:720px){section{padding:60px 0}}
+
+/* ===== Buttons ===== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  padding:14px 26px;border-radius:999px;font-weight:700;font-size:.98rem;
+  letter-spacing:.01em;text-decoration:none;border:2px solid transparent;
+  transition:transform .15s ease, background .15s ease, color .15s ease, box-shadow .15s ease;
+  cursor:pointer;white-space:nowrap;
+}
+.btn-primary{background:var(--orange);color:#fff;box-shadow:0 8px 24px rgba(242,116,5,.35)}
+.btn-primary:hover{background:var(--orange-hover);transform:translateY(-1px);text-decoration:none;color:#fff}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.12);text-decoration:none;color:#fff}
+.btn-outline{background:transparent;color:var(--blue);border-color:var(--blue)}
+.btn-outline:hover{background:var(--blue);color:#fff;text-decoration:none}
+.btn-lg{padding:18px 34px;font-size:1.05rem}
+
+/* ===== Header ===== */
+.header{
+  position:sticky;top:0;z-index:50;background:#fff;
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 24px;max-width:var(--max);margin:0 auto;gap:24px;
+}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Manrope',sans-serif;font-weight:800;color:var(--blue);font-size:1.05rem;letter-spacing:-.01em}
+.logo-mark{
+  width:38px;height:38px;border-radius:9px;
+  background:linear-gradient(135deg,var(--blue) 0%, var(--blue-deep) 100%);
+  display:grid;place-items:center;color:#fff;font-weight:900;font-size:1.05rem;
+  box-shadow:0 4px 12px rgba(29,78,137,.25);
+}
+.logo-mark span{display:inline-block}
+.logo-text{display:flex;flex-direction:column;line-height:1}
+.logo-text small{font-size:.62rem;letter-spacing:.18em;color:var(--ink-soft);font-weight:600;margin-top:3px}
+
+.nav{display:flex;align-items:center;gap:28px}
+.nav a{color:var(--ink);font-weight:500;font-size:.95rem}
+.nav a:hover{color:var(--blue);text-decoration:none}
+.header-cta{display:flex;align-items:center;gap:18px}
+.header-phone{font-weight:700;color:var(--blue);font-size:.95rem;display:flex;align-items:center;gap:8px}
+.header-phone:hover{text-decoration:none;color:var(--orange)}
+.menu-toggle{display:none;background:transparent;border:0;width:40px;height:40px;cursor:pointer;color:var(--blue)}
+.menu-toggle svg{width:26px;height:26px}
+
+@media (max-width:960px){
+  .nav{display:none}
+  .header-phone span{display:none}
+  .menu-toggle{display:inline-grid;place-items:center}
+}
+
+/* ===== Hero ===== */
+.hero{
+  position:relative;color:#fff;overflow:hidden;
+  background:
+    linear-gradient(115deg, rgba(20,53,96,.92) 0%, rgba(29,78,137,.78) 55%, rgba(29,78,137,.55) 100%),
+    url('https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=2000&q=80') center/cover no-repeat,
+    var(--blue-deep);
+  padding:100px 0 110px;
+}
+.hero::after{
+  content:"";position:absolute;inset:auto 0 -1px 0;height:90px;
+  background:linear-gradient(to bottom, transparent, #fff);
+  pointer-events:none;
+}
+.hero-grid{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:center;
+}
+.hero h1{color:#fff}
+.hero h1 .accent{color:var(--orange)}
+.hero p.lede{color:rgba(255,255,255,.92);font-size:1.15rem;max-width:560px}
+.hero .eyebrow{color:#FFD7B0}
+.hero-cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.hero-trust{
+  margin-top:36px;display:flex;flex-wrap:wrap;gap:22px 32px;
+  color:rgba(255,255,255,.85);font-size:.92rem;
+}
+.hero-trust .check{color:var(--orange);font-weight:900;margin-right:6px}
+
+.hero-card{
+  background:#fff;color:var(--ink);border-radius:18px;padding:28px;
+  box-shadow:var(--shadow-lg);position:relative;
+}
+.hero-card .pill{
+  display:inline-block;background:var(--blue-soft);color:var(--blue);
+  padding:6px 12px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+}
+.hero-card h3{font-size:1.4rem;margin:14px 0 6px}
+.hero-card ul{margin:18px 0 22px;padding:0;list-style:none}
+.hero-card li{padding:10px 0;border-bottom:1px solid var(--line);font-size:.96rem;color:var(--ink);display:flex;align-items:flex-start;gap:10px}
+.hero-card li:last-child{border-bottom:0}
+.hero-card li::before{content:"✓";color:var(--orange);font-weight:900;font-size:1rem;flex-shrink:0;margin-top:1px}
+
+@media (max-width:900px){
+  .hero{padding:70px 0 80px}
+  .hero-grid{grid-template-columns:1fr;gap:36px}
+}
+
+/* ===== Trust Bar ===== */
+.trust-bar{
+  background:#fff;padding:38px 0;border-bottom:1px solid var(--line);
+  position:relative;z-index:3;margin-top:-30px;
+}
+.trust-bar .container{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.trust-bar .label{font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
+.trust-bar .stats{display:flex;flex-wrap:wrap;gap:36px}
+.trust-bar .stat{display:flex;align-items:baseline;gap:8px}
+.trust-bar .stat strong{font-family:'Manrope',sans-serif;font-size:1.6rem;color:var(--blue);font-weight:800;line-height:1}
+.trust-bar .stat span{color:var(--ink-soft);font-size:.92rem;font-weight:500}
+
+/* ===== Framework: Capture / Automate / Scale ===== */
+.section-head{text-align:center;max-width:760px;margin:0 auto 56px}
+.section-head p{font-size:1.08rem}
+
+.stages{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.stage{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  padding:34px 30px;position:relative;transition:transform .18s ease, box-shadow .18s ease;
+}
+.stage:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stage .num{
+  font-family:'Manrope',sans-serif;font-weight:800;font-size:.85rem;
+  color:var(--orange);letter-spacing:.18em;text-transform:uppercase;
+}
+.stage .icon{
+  width:54px;height:54px;border-radius:12px;background:var(--blue-soft);
+  display:grid;place-items:center;margin:14px 0 16px;color:var(--blue);
+}
+.stage .icon svg{width:28px;height:28px}
+.stage h3{margin-bottom:10px}
+.stage p{color:var(--ink-soft);font-size:.96rem;margin-bottom:0}
+@media (max-width:880px){.stages{grid-template-columns:1fr}}
+
+/* ===== Solutions Grid ===== */
+.solutions{background:var(--bg-alt)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{
+  background:#fff;border-radius:var(--radius);padding:26px;border:1px solid var(--line);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cfd8e3}
+.card .icon{
+  width:46px;height:46px;border-radius:10px;background:var(--blue);
+  display:grid;place-items:center;color:#fff;margin-bottom:14px;
+}
+.card .icon svg{width:24px;height:24px}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p{font-size:.92rem;margin:0;color:var(--ink-soft)}
+@media (max-width:1000px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.cards{grid-template-columns:1fr}}
+
+/* ===== AI Team ===== */
+.ai-team{background:linear-gradient(135deg,var(--blue) 0%, var(--blue-deep) 100%);color:#fff}
+.ai-team h2{color:#fff}
+.ai-team .section-head p{color:rgba(255,255,255,.88)}
+.ai-team .eyebrow{color:#FFD7B0}
+.ai-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-bottom:38px}
+.ai-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+  border-radius:var(--radius);padding:24px;backdrop-filter:blur(4px);
+  transition:transform .18s ease, background .18s ease;
+}
+.ai-card:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+.ai-card .icon{
+  width:42px;height:42px;border-radius:10px;background:var(--orange);
+  display:grid;place-items:center;color:#fff;margin-bottom:14px;
+}
+.ai-card .icon svg{width:22px;height:22px}
+.ai-card h3{color:#fff;font-size:1rem;margin-bottom:6px}
+.ai-card p{color:rgba(255,255,255,.78);font-size:.88rem;margin:0;line-height:1.5}
+.ai-team .center{text-align:center}
+@media (max-width:1100px){.ai-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:680px){.ai-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.ai-grid{grid-template-columns:1fr}}
+
+/* ===== About ===== */
+.about{background:#fff}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about ul.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:14px}
+.about ul.steps li{
+  background:var(--bg-alt);padding:16px 18px;border-left:3px solid var(--orange);
+  border-radius:6px;font-size:.96rem;color:var(--ink);
+}
+.about ul.steps li strong{color:var(--blue);display:block;font-size:.95rem;margin-bottom:2px}
+.about-img{
+  border-radius:var(--radius);overflow:hidden;
+  background:linear-gradient(135deg,var(--blue) 0%, var(--blue-deep) 100%);
+  aspect-ratio:4/5;position:relative;box-shadow:var(--shadow-lg);
+}
+.about-img::after{
+  content:"";position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=1200&q=80') center/cover;
+  mix-blend-mode:luminosity;opacity:.55;
+}
+.about-img .stat-card{
+  position:absolute;bottom:24px;left:24px;right:24px;
+  background:#fff;border-radius:12px;padding:18px;box-shadow:var(--shadow-lg);
+  display:flex;align-items:center;gap:14px;z-index:2;
+}
+.about-img .stat-card .stat-num{font-family:'Manrope',sans-serif;font-size:2rem;font-weight:800;color:var(--orange);line-height:1}
+.about-img .stat-card .stat-label{color:var(--ink);font-size:.9rem;font-weight:600;line-height:1.3}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:40px}.about-img{aspect-ratio:1/1;max-width:480px;margin:0 auto;width:100%}}
+
+/* ===== Lead Magnet (Shook) ===== */
+.lead-magnet{background:var(--bg-alt);position:relative;overflow:hidden}
+.lead-magnet::before{
+  content:"";position:absolute;top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(242,116,5,.12) 0%, transparent 70%);
+}
+.lm-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;position:relative;z-index:2}
+.lm-cover{
+  background:linear-gradient(135deg,var(--orange) 0%, #C95C00 100%);
+  border-radius:18px;padding:42px 36px;color:#fff;
+  box-shadow:var(--shadow-lg);position:relative;overflow:hidden;
+  transform:rotate(-2deg);transition:transform .25s ease;
+}
+.lm-cover:hover{transform:rotate(0deg)}
+.lm-cover::before{
+  content:"";position:absolute;top:-60px;left:-60px;width:180px;height:180px;border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+.lm-cover .pill{display:inline-block;background:rgba(255,255,255,.18);padding:6px 12px;border-radius:999px;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.lm-cover h3{color:#fff;font-size:1.9rem;margin:14px 0 8px;line-height:1.15}
+.lm-cover p{color:rgba(255,255,255,.92);font-size:.96rem;margin:0 0 22px}
+.lm-cover ul{padding:0;margin:0;list-style:none}
+.lm-cover li{padding:8px 0;display:flex;align-items:flex-start;gap:10px;font-size:.94rem;border-bottom:1px solid rgba(255,255,255,.18)}
+.lm-cover li:last-child{border-bottom:0}
+.lm-cover li::before{content:"→";font-weight:900;flex-shrink:0}
+.lm-cover .author{margin-top:22px;font-size:.85rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.85}
+
+.lm-form h2{font-size:clamp(1.6rem,3vw,2.2rem)}
+.lm-form .form-box{
+  background:#fff;border-radius:var(--radius);padding:28px;border:1px solid var(--line);
+  box-shadow:var(--shadow);margin-top:24px;
+}
+.lm-form input{
+  width:100%;padding:14px 16px;border-radius:8px;border:1px solid var(--line);
+  font-size:1rem;font-family:inherit;margin-bottom:12px;color:var(--ink);
+  transition:border-color .15s ease, box-shadow .15s ease;
+}
+.lm-form input:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(29,78,137,.15)}
+.lm-form button{width:100%;margin-top:6px}
+.lm-form .small{font-size:.78rem;color:var(--ink-soft);margin-top:14px;text-align:center}
+@media (max-width:900px){.lm-grid{grid-template-columns:1fr;gap:30px}.lm-cover{transform:none;max-width:480px;margin:0 auto;width:100%}}
+
+/* ===== Final CTA ===== */
+.cta-final{
+  background:linear-gradient(135deg,var(--blue-deep) 0%, var(--blue) 100%);
+  color:#fff;text-align:center;
+}
+.cta-final h2{color:#fff;font-size:clamp(1.9rem,4vw,2.8rem)}
+.cta-final p{color:rgba(255,255,255,.88);font-size:1.1rem;max-width:620px;margin:0 auto 28px}
+.cta-final .row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.cta-final .meta{margin-top:30px;font-size:.9rem;color:rgba(255,255,255,.7);display:flex;flex-wrap:wrap;justify-content:center;gap:18px 28px}
+.cta-final .meta span{display:flex;align-items:center;gap:8px}
+
+/* ===== Footer ===== */
+.footer{background:#0C1B30;color:rgba(255,255,255,.7);padding:60px 0 28px;font-size:.92rem}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:36px;margin-bottom:42px}
+.footer h4{color:#fff;font-size:.92rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px;font-weight:700}
+.footer ul{padding:0;margin:0;list-style:none}
+.footer li{margin-bottom:10px}
+.footer a{color:rgba(255,255,255,.72)}
+.footer a:hover{color:#fff;text-decoration:none}
+.footer .brand-block{max-width:320px}
+.footer .brand-block .logo{color:#fff}
+.footer .brand-block p{color:rgba(255,255,255,.65);font-size:.92rem;margin-top:14px}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;font-size:.85rem;color:rgba(255,255,255,.5)}
+.footer-bottom a{color:rgba(255,255,255,.6)}
+@media (max-width:880px){.footer-grid{grid-template-columns:1fr 1fr;gap:30px}}
+@media (max-width:520px){.footer-grid{grid-template-columns:1fr}}
+
+/* ===== Mobile floating CTA ===== */
+.mobile-cta{
+  display:none;position:fixed;bottom:14px;left:14px;right:14px;z-index:60;
+}
+.mobile-cta .btn{width:100%;box-shadow:0 12px 28px rgba(242,116,5,.45)}
+@media (max-width:720px){
+  .mobile-cta{display:block}
+  .footer{padding-bottom:90px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <div class="header-inner">
+    <a href="#" class="logo" aria-label="Calgary Tech Systems home">
+      <span class="logo-mark"><span>CT</span></span>
+      <span class="logo-text">
+        Calgary Tech Systems
+        <small>SMART SYSTEMS · CALGARY</small>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="#how-it-works">How It Works</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#ai-team">AI Team</a>
+      <a href="#about">About</a>
+      <a href="#guide">Free Guide</a>
+    </nav>
+    <div class="header-cta">
+      <a class="header-phone" href="tel:+15875004731" aria-label="Call us">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.91.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>(587) 500-4731</span>
+      </a>
+      <a class="btn btn-primary" href="#cta">Book a Demo</a>
+      <button class="menu-toggle" aria-label="Open menu" onclick="document.querySelector('.nav').style.display = document.querySelector('.nav').style.display === 'flex' ? 'none' : 'flex'">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow">Calgary's Automation Partner for Trades</span>
+      <h1>Built Calgary. <span class="accent">Built to Run.</span><br>Stop Drowning in Admin Chaos.</h1>
+      <p class="lede">While you're out building Calgary, we're building the systems that capture every lead, follow up automatically, and keep your business running — even when you're on the tools.</p>
+
+      <div class="hero-cta-row">
+        <a class="btn btn-primary btn-lg" href="#cta">Book a Free Audit</a>
+        <a class="btn btn-ghost btn-lg" href="#guide">Get the Free Guide</a>
+      </div>
+
+      <div class="hero-trust">
+        <span><span class="check">✓</span> No tech jargon</span>
+        <span><span class="check">✓</span> Calgary-based team</span>
+        <span><span class="check">✓</span> Built for the trades</span>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-label="What you get">
+      <span class="pill">What You Get</span>
+      <h3>A complete operating system for your trade business.</h3>
+      <ul>
+        <li>Lead capture from every form, call &amp; ad</li>
+        <li>Automatic follow-ups by text &amp; email — 24/7</li>
+        <li>Online booking that fills your calendar</li>
+        <li>Review requests sent on autopilot</li>
+        <li>One inbox for SMS, email, FB &amp; Google chats</li>
+      </ul>
+      <a class="btn btn-primary" href="#cta" style="width:100%">See It in Action</a>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ TRUST BAR ============ -->
+<div class="trust-bar">
+  <div class="container">
+    <span class="label">Calgary-based · Built for Trades &amp; Contractors</span>
+    <div class="stats">
+      <div class="stat"><strong>24/7</strong><span>Lead response time</span></div>
+      <div class="stat"><strong>15+</strong><span>Hours saved per week</span></div>
+      <div class="stat"><strong>100%</strong><span>Done-for-you setup</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ HOW IT WORKS ============ -->
+<section id="how-it-works">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">How It Works</span>
+      <h2>Three stages. One system that runs your business.</h2>
+      <p>From the first inbound lead to the last review request — we build the digital plumbing your business runs on. No fluff. No tech-speak. Just systems that work.</p>
+    </div>
+
+    <div class="stages">
+      <div class="stage">
+        <span class="num">Stage 01</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Capture Every Lead</h3>
+        <p>Forms, missed-call text-back, web chat, ad lead-gen — every inbound goes into one CRM. No more leads lost to voicemail or forgotten DMs.</p>
+      </div>
+      <div class="stage">
+        <span class="num">Stage 02</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg></div>
+        <h3>Automate the Follow-up</h3>
+        <p>Text-and-email sequences fire instantly. Estimates get sent. Appointments get booked. Reviews get requested — while you're swinging a hammer.</p>
+      </div>
+      <div class="stage">
+        <span class="num">Stage 03</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <h3>Scale Without Chaos</h3>
+        <p>Add jobs, techs, and territories without adding admin. Real dashboards show what's working — and what to fix — without the spreadsheet headache.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SOLUTIONS ============ -->
+<section id="solutions" class="solutions">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Solutions Built for the Trades</span>
+      <h2>Everything you need. Nothing you don't.</h2>
+      <p>The eight systems every Calgary trade business needs to capture more leads, win more jobs, and reclaim its time.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></div>
+        <h3>Get Found Locally</h3>
+        <p>Google Business Profile, local SEO &amp; review velocity so Calgary homeowners find you first.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>Capture More Leads</h3>
+        <p>Smart forms, missed-call text-back &amp; web chat. Every inquiry gets a response in under 60 seconds.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6-6 6 6"/><path d="M12 3v18"/></svg></div>
+        <h3>Win More Jobs</h3>
+        <p>Estimate-to-close pipelines that nudge prospects automatically — so warm leads don't go cold.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>Drive Repeat Business</h3>
+        <p>Seasonal reminders, maintenance plans &amp; reactivation campaigns that keep customers coming back.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 9 8.5 12 2"/></svg></div>
+        <h3>Stack Up Reviews</h3>
+        <p>Automatic 5-star review requests after every job. Build the reputation that wins the next call.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>Online Booking</h3>
+        <p>Customers self-book site visits, audits &amp; service calls — calendar synced, no phone tag.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <h3>Save 15+ Hours/Week</h3>
+        <p>Replace manual texts, sticky notes &amp; spreadsheets with one system that runs on autopilot.</p>
+      </article>
+      <article class="card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a8 8 0 0 0-8 8c0 6 8 12 8 12s8-6 8-12a8 8 0 0 0-8-8z"/><path d="M9 11h6M12 8v6"/></svg></div>
+        <h3>AI Team On-Call</h3>
+        <p>AI voice, chat &amp; SMS agents handle inquiries 24/7 so no opportunity slips through.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ AI TEAM ============ -->
+<section id="ai-team" class="ai-team">
+  <div class="container">
+    <div class="section-head">
+      <span class="eyebrow">Your 24/7 AI Team</span>
+      <h2>Five AI agents that handle the busywork.</h2>
+      <p>While your crew is on the tools, your AI team answers calls, replies to chats, follows up on quotes, and chases reviews — every minute of every day.</p>
+    </div>
+
+    <div class="ai-grid">
+      <article class="ai-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4M8 23h8"/></svg></div>
+        <h3>AI Voice Pro</h3>
+        <p>Answers your phone, qualifies the job, and books the appointment — sounds like a human.</p>
+      </article>
+      <article class="ai-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+        <h3>AI Chat Agent</h3>
+        <p>Live chat on your site that qualifies, scopes the work, and hands off hot leads.</p>
+      </article>
+      <article class="ai-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <h3>AI Text Concierge</h3>
+        <p>Two-way SMS that responds in seconds, books estimates, and reschedules without a human.</p>
+      </article>
+      <article class="ai-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 8.5 22 9.3 17 14.1 18.2 21 12 17.8 5.8 21 7 14.1 2 9.3 9 8.5 12 2"/></svg></div>
+        <h3>AI Review Manager</h3>
+        <p>Asks every happy customer for a review, drafts the response, and keeps your reputation rising.</p>
+      </article>
+      <article class="ai-card">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1 0 2 1 2 2v12c0 1-1 2-2 2H4c-1 0-2-1-2-2V6c0-1 1-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <h3>Universal AI Inbox</h3>
+        <p>SMS, email, FB Messenger, IG &amp; Google chat — all in one inbox the AI helps you triage.</p>
+      </article>
+    </div>
+
+    <div class="center">
+      <a class="btn btn-primary btn-lg" href="#cta">See the AI Team Live</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="about">
+  <div class="container about-grid">
+    <div>
+      <span class="eyebrow">About Calgary Tech Systems</span>
+      <h2>We build the systems. You build Calgary.</h2>
+      <p>Calgary Tech Systems builds the digital foundation that local trades and contractors need to scale. While you're out in the field building Calgary, we're behind the scenes building the systems that keep your business running.</p>
+      <p>Most trade business owners are overwhelmed by manual paperwork, missed calls, and "admin chaos." We step in to replace that friction with seamless automation. Based right here in Calgary, we specialize in creating smart business infrastructure — lead management, customer follow-ups, and scheduling — all on autopilot.</p>
+      <p style="font-weight:600;color:var(--blue);font-size:1.05rem;margin-top:18px;">Our mission: give Calgary's contractors the technical systems they need to eliminate busywork, capture every lead, and build a more profitable business.</p>
+
+      <ul class="steps">
+        <li><strong>Build the Foundation</strong>The digital blueprints your business needs to grow without growing pains.</li>
+        <li><strong>Automate the Flow</strong>Manual tasks turned into automatic systems that work 24/7 while you're on the tools.</li>
+        <li><strong>Keep It Local</strong>Calgary-headquartered. We understand the local market and speak your language.</li>
+        <li><strong>Results, Not Fluff</strong>We focus on what matters — more leads, better reviews, and saved hours every week.</li>
+      </ul>
+
+      <div style="margin-top:32px"><a class="btn btn-outline" href="#cta">Book a 15-Min Audit</a></div>
+    </div>
+    <div class="about-img" aria-hidden="true">
+      <div class="stat-card">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Calgary-based.<br>Calgary-built.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEAD MAGNET (SHOOK) ============ -->
+<section id="guide" class="lead-magnet">
+  <div class="container lm-grid">
+    <div class="lm-cover" aria-hidden="true">
+      <span class="pill">Free Download</span>
+      <h3>The Small Business<br>Growth Guide</h3>
+      <p>The 7-step playbook Calgary trades use to capture more leads, automate follow-up, and add 6-figures without working more hours.</p>
+      <ul>
+        <li>Why 78% of leads ghost (and how to fix it in 60 seconds)</li>
+        <li>The 5 automations every contractor needs running by Friday</li>
+        <li>How to stack 5-star reviews on autopilot</li>
+        <li>Pricing scripts that close without sounding salesy</li>
+        <li>The "no-tech-required" growth checklist</li>
+      </ul>
+      <div class="author">By Calgary Tech Systems</div>
+    </div>
+
+    <div class="lm-form">
+      <span class="eyebrow">Free for Calgary Contractors</span>
+      <h2>Get the guide. Skip the chaos.</h2>
+      <p>Drop your name and email. We'll send you the guide instantly — no spam, no sales pitch, no fluff.</p>
+
+      <div class="form-box">
+        <!--
+          HIGHLEVEL FORM EMBED:
+          Replace this <form> with your HighLevel form embed code.
+          Or wire the action="" attribute to your HL form/webhook URL.
+        -->
+        <form action="#" method="post" onsubmit="alert('Form connected to HighLevel on import. Replace this block with your HL form embed.'); return false;">
+          <input type="text" name="firstName" placeholder="First name" required autocomplete="given-name">
+          <input type="email" name="email" placeholder="Your best email" required autocomplete="email">
+          <input type="tel" name="phone" placeholder="Mobile (optional — for SMS delivery)" autocomplete="tel">
+          <button type="submit" class="btn btn-primary btn-lg">Send Me the Guide →</button>
+          <p class="small">We respect your inbox. Unsubscribe anytime.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section id="cta" class="cta-final">
+  <div class="container">
+    <span class="eyebrow" style="color:#FFD7B0">Ready When You Are</span>
+    <h2>Claim Your Free Calgary Growth Audit.</h2>
+    <p>15 minutes. We'll review your current setup, show you what's leaking leads, and map exactly what to automate first. No pressure, no pitch — just a roadmap you can use.</p>
+
+    <div class="row">
+      <a class="btn btn-primary btn-lg" href="tel:+15875004731">Call (587) 500-4731</a>
+      <a class="btn btn-ghost btn-lg" href="#guide">Or Get the Free Guide</a>
+    </div>
+
+    <div class="meta">
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> 2242 30 Street SW, Calgary</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.37 1.91.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.33 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> (587) 500-4731</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1 0 2 1 2 2v12c0 1-1 2-2 2H4c-1 0-2-1-2-2V6c0-1 1-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg> adamghanam86@gmail.com</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="brand-block">
+        <a href="#" class="logo" aria-label="Calgary Tech Systems home">
+          <span class="logo-mark"><span>CT</span></span>
+          <span class="logo-text">
+            Calgary Tech Systems
+            <small style="color:rgba(255,255,255,.5)">SMART SYSTEMS · CALGARY</small>
+          </span>
+        </a>
+        <p>Calgary's automation partner for trades and contractors. We build the digital infrastructure that captures every lead and keeps your business running — even when you're on the tools.</p>
+      </div>
+
+      <div>
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="#solutions">Lead Capture</a></li>
+          <li><a href="#solutions">Automation</a></li>
+          <li><a href="#ai-team">AI Team</a></li>
+          <li><a href="#solutions">Online Booking</a></li>
+          <li><a href="#solutions">Review Engine</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+          <li><a href="#guide">Free Guide</a></li>
+          <li><a href="#cta">Book a Demo</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+15875004731">(587) 500-4731</a></li>
+          <li><a href="mailto:adamghanam86@gmail.com">adamghanam86@gmail.com</a></li>
+          <li>2242 30 Street SW<br>Calgary, AB</li>
+          <li>Mon–Fri · 8am–6pm MT</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> Calgary Tech Systems. All rights reserved.</span>
+      <span>
+        <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
+        <a href="#">Terms of Use</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MOBILE FLOATING CTA ============ -->
+<div class="mobile-cta">
+  <a class="btn btn-primary btn-lg" href="#cta">Book a Free Audit</a>
+</div>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
